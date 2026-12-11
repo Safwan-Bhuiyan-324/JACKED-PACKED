@@ -29,6 +29,45 @@ namespace jp::common {
         PrimaryOwner = 4
     };
 
+    /**
+ * @brief Centralized permission actions checked by PermissionEngine.
+ */
+enum class PermissionAction : uint8_t {
+    ApproveGroupCreation = 0,
+    RejectGroupCreation,
+    ViewGroupMembers,
+    AdmitMember,
+    SetMemberRole,
+    PromoteToCoOwner,
+    RemoveNonOwnerMember,
+    RemoveCoOwner,
+    RemovePrimaryOwner,
+    LeaveGroup,
+    ListAndSearchGroupFiles,
+    ReadGroupFile,
+    DownloadGroupFile,
+    UploadGroupFile,
+    DeleteOwnGroupFile,
+    DeleteOthersGroupFile,
+    ToggleFileRestrictedVisibility,
+    ManageGroupSettings,
+    InvestigateGroupViaReport
+};
+
+inline std::string toString(GlobalRole role) {
+    return role == GlobalRole::Admin ? "Admin" : "RegularUser";
+}
+
+inline std::string toString(GroupRole role) {
+    switch (role) {
+        case GroupRole::PrimaryOwner:     return "PrimaryOwner";
+        case GroupRole::CoOwner:          return "CoOwner";
+        case GroupRole::FullMember:       return "FullMember";
+        case GroupRole::RestrictedMember: return "RestrictedMember";
+        default:                          return "None";
+    }
+}
+
 } // namespace jp::common
 
 #endif // JACKEDPACKED_COMMON_TYPES_H
